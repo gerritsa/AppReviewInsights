@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTunes Reviews Explorer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="header-main">
+                <div class="logo-container">
+                    <div class="logo-icon">★</div>
+                    <h1>App Reviews</h1>
+                </div>
+                
+                <div class="search-section">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="app-id-input" value="WhatsApp" placeholder="Search App Name or Package ID..." class="custom-input search-bar" autocomplete="off">
+                        <div id="search-suggestions" class="suggestions-dropdown hidden"></div>
+                    </div>
+                    <div class="custom-select-wrapper store-select-wrapper">
+                        <select id="store-filter" class="search-bar-select">
+                            <option value="apple">🍎 Apple App Store</option>
+                            <option value="google">▶️ Google Play Store</option>
+                        </select>
+                        <div class="select-indicator">▾</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <div class="filter-group">
+                    <label for="country-filter">Location</label>
+                    <div class="custom-select-wrapper">
+                        <select id="country-filter">
+                            <option value="all" selected>🌍 Global: Top 25 Countries</option>
+                            <option disabled>─── Top Regions ───</option>
+                            <option value="us">United States (US)</option>
+                            <option value="ca">Canada (CA)</option>
+                            <option value="nl">Netherlands (NL)</option>
+                            <option disabled>─── Other Regions ───</option>
+                            <option value="gb">United Kingdom (GB)</option>
+                            <option value="au">Australia (AU)</option>
+                            <option value="de">Germany (DE)</option>
+                            <option value="fr">France (FR)</option>
+                            <option value="es">Spain (ES)</option>
+                            <option value="it">Italy (IT)</option>
+                            <option value="se">Sweden (SE)</option>
+                            <option value="no">Norway (NO)</option>
+                            <option value="dk">Denmark (DK)</option>
+                            <option value="jp">Japan (JP)</option>
+                            <option value="cn">China (CN)</option>
+                            <option value="kr">South Korea (KR)</option>
+                            <option value="br">Brazil (BR)</option>
+                            <option value="mx">Mexico (MX)</option>
+                            <option value="in">India (IN)</option>
+                            <option value="ru">Russia (RU)</option>
+                            <option value="za">South Africa (ZA)</option>
+                            <option value="ar">Argentina (AR)</option>
+                            <option value="ch">Switzerland (CH)</option>
+                            <option value="sg">Singapore (SG)</option>
+                            <option value="ae">United Arab Emirates (AE)</option>
+                            <option value="nz">New Zealand (NZ)</option>
+                        </select>
+                        <div class="select-indicator">▾</div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="rating-filter">Filter by Rating</label>
+                    <div class="custom-select-wrapper">
+                        <select id="rating-filter">
+                            <option value="all">All Ratings</option>
+                            <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                            <option value="3">⭐⭐⭐ (3 Stars)</option>
+                            <option value="2">⭐⭐ (2 Stars)</option>
+                            <option value="1">⭐ (1 Star)</option>
+                        </select>
+                        <div class="select-indicator">▾</div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-order">Sort by Date</label>
+                    <div class="custom-select-wrapper">
+                        <select id="sort-order">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                        <div class="select-indicator">▾</div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="refresh-btn" class="primary-btn">
+                        <span class="btn-icon">↻</span> Refresh
+                    </button>
+                    <button id="export-btn" class="secondary-btn">
+                        <span class="btn-icon">⬇</span> Export CSV
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="stats-bar glass-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Total Reviews</span>
+                    <strong id="total-count">-</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Rating</span>
+                    <strong id="average-rating">-</strong>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Current View</span>
+                    <strong id="view-count">-</strong>
+                </div>
+            </div>
+
+            <div id="loading-state" class="state-container">
+                <div class="loader"></div>
+                <p>Scraping iTunes Reviews...</p>
+            </div>
+
+            <div id="error-state" class="state-container hidden">
+                <div class="error-icon">⚠️</div>
+                <p>Failed to load reviews. Please try again.</p>
+                <button id="retry-btn" class="secondary-btn">Retry</button>
+            </div>
+
+            <div id="empty-state" class="state-container hidden">
+                <div class="empty-icon">📭</div>
+                <p>No reviews match the selected filter.</p>
+            </div>
+
+            <div id="reviews-grid" class="reviews-grid hidden">
+                <!-- Reviews injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
